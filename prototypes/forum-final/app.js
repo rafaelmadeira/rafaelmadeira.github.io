@@ -18,6 +18,7 @@ const seed = [
   {id:'p17',parent:'p16',author:'Gustavo Lima',points:890,votes:3,pins:0,date:'08/12/2026 12:30',body:'Agora entendi a diferença no contexto. Vou reler as alternativas com essa substituição em mente.',mine:false}
 ];
 const posts = seed.map((p,i)=>({...p,order:i}));
+let nextPostId=Math.max(...posts.map(p=>Number(p.id.slice(1))))+1;
 let savedMode='Encadeada';try{savedMode=localStorage.getItem('tec-forum-mode')||savedMode}catch{}
 const state = {filter:'Todos os posts',sort:'Mais recentes',menu:null,follow:false,forumOpen:true,forumY:0,summaryVote:null,pinned:new Set(),reported:new Set(),votes:{},composer:null,preview:null,modal:false,page:false,selected:'p9',mode:savedMode,originals:new Set(),parentPreviews:new Set(),collapsed:new Set(),segments:[],jumpStack:[],flash:null,flashOnly:false,report:null,toast:''};
 const MAX_DEPTH=3;
@@ -66,23 +67,25 @@ function postCard(p,context='forum',options={}){
   const isDiscussion=context==='discussion';
   const isOriginal=context==='original';
   const isPreview=context==='preview';
+  const replying=!state.composer?.editId&&state.composer?.parentId===p.id&&state.composer?.place===(isDiscussion?'discussion':'reply');
   const showReplyReference=p.parent&&!isOriginal&&(!isDiscussion||state.mode==='Cronológica'||state.segments.length);
   const jumpTarget=(context==='forum'||isDiscussion)&&state.jumpStack.at(-1)?.targetId===p.id&&state.jumpStack.at(-1)?.view===context;
   const cardView=isPreview?options.previewView||'forum':context;
+  const composerPlace=cardView==='discussion'?'discussion':'reply';
   const flashTarget=!isOriginal&&state.flash?.id===p.id&&state.flash?.view===cardView;
   const vote=state.votes[p.id]||0;
   const actions=[];
   if(!isOriginal){
     if(!isDiscussion&&(p.parent!==null||countReplies(p.id)>0))actions.push(btn('discussion','Ver discussão',p.id));
     if(isDiscussion&&state.mode==='Encadeada'&&p.parent&&!state.segments.length)actions.push(btn('original',state.originals.has(p.id)?'Ocultar original':'Ver original',p.id));
-    if(!isPreview)actions.push(btn('reply',state.composer?.parentId===p.id?'Respondendo':'Responder',p.id));
+    if(!isPreview)actions.push(replying?btn('cancel-composer','Cancelar resposta',p.id,'link danger'):btn('reply','Responder',p.id));
     if(!isPreview)actions.push(btn('pin',state.pinned.has(p.id)?'Desafixar':'Fixar',p.id));
-    if(p.mine&&!isPreview)actions.push(btn('edit','Editar',p.id),btn('delete','Apagar',p.id));
+    if(p.mine)actions.push(btn('edit','Editar',p.id),btn('delete','Apagar',p.id));
   }
   const end=state.reported.has(p.id)?'<span class="muted">Você denunciou este comentário</span>':btn('report','Denunciar',p.id,'link danger');
   const cardId=isOriginal?'':`${isPreview?`${options.previewView||'forum'}-preview`:context==='forum'?'forum':'discussion'}-${p.id}`;
   return `<article class="post ${state.selected===p.id&&isDiscussion&&!state.flashOnly?'highlight':''} ${flashTarget?'jump-target':''} ${jumpTarget?'has-jump-pill':''}" ${cardId?`id="${esc(cardId)}"`:''} data-post="${esc(p.id)}">
-    <div class="post-head"><div class="vote">${btn('vote-up','⌃',p.id,`link ${vote===1?'active':''}`,`aria-label="Votar positivamente em ${esc(p.author)}"`)}<span>${currentVotes(p)}</span>${btn('vote-down','⌄',p.id,`link ${vote===-1?'active':''}`,`aria-label="Votar negativamente em ${esc(p.author)}"`)}</div><span class="avatar" aria-hidden="true"></span><div><div class="author">${esc(p.author)} ${state.pinned.has(p.id)?'<span class="pin-badge">Fixado por você</span>':''}</div><div class="points">+${p.points} pontos</div></div><div class="date">${esc(p.date)}<br><button class="link" type="button">silenciar</button> · <button class="link" type="button">bloquear</button></div></div>
+    <div class="post-head"><div class="vote">${btn('vote-up','⌃',p.id,`link ${vote===1?'active':''}`,`aria-label="Votar positivamente em ${esc(p.author)}"`)}<span>${currentVotes(p)}</span>${btn('vote-down','⌄',p.id,`link ${vote===-1?'active':''}`,`aria-label="Votar negativamente em ${esc(p.author)}"`)}</div><span class="avatar" aria-hidden="true"></span><div><div class="author">${p.mine?'<span class="own-check" aria-hidden="true">☑</span> ':''}${esc(p.author)} ${state.pinned.has(p.id)?'<span class="pin-badge">Fixado por você</span>':''}</div><div class="points">+${p.points} pontos</div></div><div class="date">${esc(p.date)}<br><button class="link" type="button">silenciar</button> · <button class="link" type="button">bloquear</button></div></div>
     ${showReplyReference?`<div class="reply-note"><span class="reply-arrow" aria-hidden="true">↳</span>${btn('parent-preview',`Em resposta a <strong>${esc(get(p.parent)?.author||'comentário')}</strong><span class="chevron ${state.parentPreviews.has(p.id)?'expanded':''}" aria-hidden="true">⌄</span>`,p.id,'link',`aria-expanded="${state.parentPreviews.has(p.id)}"`)}</div>`:''}
     ${showReplyReference?renderParentPreview(p):''}
     <div class="post-content">${body(p.body)}</div>
@@ -90,14 +93,15 @@ function postCard(p,context='forum',options={}){
     ${options.continue?`<div class="continuation-link">${btn('continue','Ver a continuação desta conversa →',p.id)}</div>`:''}
     <div class="post-actions"><div class="action-list">${actions.map((x,i)=>i?`<span class="dot">·</span>${x}`:x).join('')}</div>${end}</div>
     ${jumpTarget?`<div class="jump-pill" role="group" aria-label="Retorno ao comentário anterior">${btn('jump-back','Voltar','','jump-pill-back')}${btn('jump-dismiss','×','','jump-pill-close','aria-label="Fechar botão de voltar"')}</div>`:''}
-    ${(state.composer?.editId===p.id||state.composer?.parentId===p.id)&&state.composer.place===(isDiscussion?'discussion':'reply')?editor(state.composer.place,p.id,state.composer.draft):''}
-    ${state.preview?.parentId===p.id&&state.preview.visible&&(context==='forum'||isDiscussion)?preview(isDiscussion?'discussion':'forum'):''}
+    ${!isOriginal&&(!isPreview||state.composer?.editId===p.id)&&(state.composer?.editId===p.id||state.composer?.parentId===p.id)&&state.composer.place===composerPlace?editor(state.composer.place,p.id,state.composer.draft):''}
+    ${state.preview?.parentId===p.id&&state.preview.visible&&state.preview.where===(isDiscussion?'discussion':'forum')&&(context==='forum'||isDiscussion)?preview(isDiscussion?'discussion':'forum'):''}
   </article>`;
 }
-function preview(view='forum'){const p=get(state.preview?.id);if(!p)return '';return `<div class="inline-preview"><div class="preview-banner"><strong>Post publicado com sucesso.</strong>${btn('go-forum','Ver no fórum',p.id)}<span class="spacer"></span>${btn('hide-preview','Ocultar visualização',p.id)}</div>${postCard(p,'preview',{previewView:view})}</div>`}
+function preview(view='forum'){const p=get(state.preview?.id);if(!p)return '';return `<div class="inline-preview"><div class="preview-banner"><span class="success-check" aria-hidden="true">✓</span><strong>Post publicado com sucesso.</strong>${btn('go-forum','Ver no fórum →',p.id)}<span class="spacer"></span>${btn('hide-preview','Ocultar visualização',p.id)}</div>${postCard(p,'preview',{previewView:view})}</div>`}
 function summary(){return `<section class="summary" aria-label="Resumo da discussão"><div class="summary-head"><span class="star">✦</span> Resumo criado por IA</div><h2>A discussão principal esclarece os quatro usos dos porquês com exemplos da questão.</h2><ul><li><strong>Marina</strong> pergunta por que “porque” explica a ausência, enquanto “por que” aparece na pergunta.</li><li><strong>Pedro e Lívia</strong> mostram que “por que” também vale em perguntas indiretas: “Quero saber por que você faltou”.</li><li><strong>Mestre Oliva e Tiago</strong> distinguem “por quê” no fim da frase e “o porquê” como substantivo.</li><li>O teste prático da conversa é trocar por <strong>“por qual motivo”</strong> ou <strong>“pois”</strong>.</li><li>Em posts separados, <strong>Renata e Caio</strong> comentam a dificuldade da questão e da banca.</li></ul><div class="summary-feedback">${state.summaryVote?'<span>Avaliação registrada.</span>':`Este resumo foi útil? ${btn('summary-yes','Sim')} ${btn('summary-no','Não')}`}</div></section>`}
 function forum(){
-  return `<section class="forum" aria-label="Fórum de discussão"><div class="forum-bar"><div class="forum-title"><span class="bubble-icon">☁</span> Fórum de discussão ${btn('add-top','Adicionar post','', 'btn btn-small')}</div><div class="right-tools">Visualizar: ▤ ${btn('scroll-top','Acima')} ${btn('toggle-forum',state.forumOpen?'× Fechar':'Abrir','','link tiny upper')}</div></div>${state.forumOpen?`${state.composer?.place==='top'?`<div class="forum-inner">${editor('top',null,state.composer.draft)}</div>`:''}${state.preview?.parentId===null&&state.preview.visible?`<div class="forum-inner">${preview()}</div>`:''}${summary()}<div class="forum-inner"><div class="filter-bar"><div>${btn('follow',state.follow?'Você acompanha esta questão':'Acompanhe essa questão')} para saber de novos posts</div><div class="filter-actions"><div class="filter-group">Exibir: ${dropdown('filter',state.filter,filters)}</div><div class="filter-group">Ordenar por: ${dropdown('sort',state.sort,sorts)}</div></div></div>${forumPosts().length?forumPosts().map(p=>postCard(p)).join(''):'<div class="empty">Nenhum post nesta visualização.</div>'}${state.composer?.place==='bottom'?editor('bottom',null,state.composer.draft):''}<div class="bottom-add">${btn('add-bottom','Adicionar post','', 'btn btn-small')}</div></div>`:''}</section>`;
+  const rootPreview=state.preview?.visible&&state.preview.parentId===null&&state.preview.where==='forum';
+  return `<section class="forum" aria-label="Fórum de discussão"><div class="forum-bar"><div class="forum-title"><span class="bubble-icon">☁</span> Fórum de discussão ${btn('add-top','Adicionar post','', 'btn btn-small')}</div><div class="right-tools">Visualizar: ▤ ${btn('scroll-top','Acima')} ${btn('toggle-forum',state.forumOpen?'× Fechar':'Abrir','','link tiny upper')}</div></div>${state.forumOpen?`${state.composer?.place==='top'?`<div class="forum-inner">${editor('top',null,state.composer.draft)}</div>`:''}${rootPreview&&state.preview.place==='top'?`<div class="forum-inner">${preview()}</div>`:''}${summary()}<div class="forum-inner"><div class="filter-bar"><div>${btn('follow',state.follow?'Você acompanha esta questão':'Acompanhe essa questão')} para saber de novos posts</div><div class="filter-actions"><div class="filter-group">Exibir: ${dropdown('filter',state.filter,filters)}</div><div class="filter-group">Ordenar por: ${dropdown('sort',state.sort,sorts)}</div></div></div>${forumPosts().length?forumPosts().map(p=>postCard(p)).join(''):'<div class="empty">Nenhum post nesta visualização.</div>'}${rootPreview&&state.preview.place==='bottom'?preview():''}${state.composer?.place==='bottom'?editor('bottom',null,state.composer.draft):''}<div class="bottom-add">${btn('add-bottom','Adicionar post','', 'btn btn-small')}</div></div>`:''}</section>`;
 }
 function threadItems(root){
   if(state.mode==='Cronológica'&&!state.segments.length)return descendants(root).filter(p=>p.id!==state.preview?.id).sort((a,b)=>a.order-b.order).map(p=>postCard(p,'discussion')).join('');
@@ -113,7 +117,7 @@ function threadItems(root){
   if(segmentParent)return `<div class="segment-list">${posts.filter(p=>p.parent===segmentParent).sort((a,b)=>a.order-b.order).map(p=>branch(p,0)).join('')}</div>`;
   return branch(get(root),0);
 }
-function discussionContent(){const root=rootOf(state.selected)||'p1';const continuation=state.segments.length>0;return `<div class="discussion-head ${continuation?'continuation-head':''}">${continuation?`<span class="muted">Você está vendo a continuação de uma conversa.</span> ${btn('back-segment','Voltar para a discussão')}<span class="spacer"></span>`:`${btn('close-discussion','‹ Voltar para o fórum')} <span class="spacer"></span><span class="muted">Visualização:</span><label><span class="sr-only">Modo de visualização</span><select id="mode"><option ${state.mode==='Encadeada'?'selected':''}>Encadeada</option><option ${state.mode==='Cronológica'?'selected':''}>Cronológica</option></select></label>${btn(state.page?'to-modal':'to-page',state.page?'Abrir em modal':'Abrir em página','','link tiny')}`}${btn('close-discussion','×','','close-x')}</div><div class="discussion-scroll">${threadItems(root)}</div><div class="discussion-footer">${btn('add-top','Adicionar post','', 'btn btn-small')}</div>`}
+function discussionContent(){const root=rootOf(state.selected)||'p1';const continuation=state.segments.length>0;const rootPreview=state.preview?.visible&&state.preview.parentId===null&&state.preview.where==='discussion';return `<div class="discussion-head ${continuation?'continuation-head':''}">${continuation?`<span class="muted">Você está vendo a continuação de uma conversa.</span> ${btn('back-segment','Voltar para a discussão')}<span class="spacer"></span>`:`${btn('close-discussion','‹ Voltar para o fórum')} <span class="spacer"></span><span class="muted">Visualização:</span><label><span class="sr-only">Modo de visualização</span><select id="mode"><option ${state.mode==='Encadeada'?'selected':''}>Encadeada</option><option ${state.mode==='Cronológica'?'selected':''}>Cronológica</option></select></label>${btn(state.page?'to-modal':'to-page',state.page?'Abrir em modal':'Abrir em página','','link tiny')}`}${btn('close-discussion','×','','close-x')}</div><div class="discussion-scroll">${threadItems(root)}${rootPreview?preview('discussion'):''}${state.composer?.place==='discussion-post'?editor('discussion-post',null,state.composer.draft):''}</div><div class="discussion-footer">${btn('add-discussion','Adicionar post','', 'btn btn-small')}</div>`}
 function reportDialog(){return `<div class="overlay report-overlay" data-overlay="report"><section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-title"><h2 id="report-title">Denunciar comentário</h2>${state.report.step==='done'?`<div class="report-body"><p>Sua denúncia foi recebida.</p></div><div class="report-foot">${btn('report-ok','OK','','send')}</div>`:`<div class="report-body"><p>Assinale o motivo da denúncia</p>${['Spam','Discurso de ódio','Ameaça de violência','Conteúdo ilegal','Assédio moral, bullying'].map(x=>`<label><input type="radio" name="reason" value="${esc(x)}" ${state.report.reason===x?'checked':''}> ${esc(x)}</label>`).join('')}</div><div class="report-foot">${btn('send-report','Enviar','','send')} ${btn('cancel-report','Cancelar','','')}</div>`}</section></div>`}
 function render(){
   const sy=window.scrollY,ms=document.querySelector('.discussion-scroll')?.scrollTop||0;
@@ -144,10 +148,21 @@ function jumpBack(){
   render();scrollToPost(previous.fromId,previous.view);
 }
 function clearJumps(){state.jumpStack=[];state.flash=null}
-function openDiscussion(id,page=false){state.forumY=window.scrollY;state.selected=id;state.page=page;state.modal=!page;state.segments=state.mode==='Encadeada'?segmentTrail(id):[];clearJumps();state.flashOnly=false;state.originals.clear();state.menu=null;revealAncestors(id);render();scrollToDiscussionPost(id)}
-function closeDiscussion(){state.modal=false;state.page=false;state.segments=[];clearJumps();state.flashOnly=false;render();window.scrollTo(0,state.forumY)}
+function openDiscussion(id,page=false){state.forumY=window.scrollY;state.selected=id;state.page=page;state.modal=!page;state.segments=state.mode==='Encadeada'?segmentTrail(id):[];if(state.preview?.where==='forum')state.preview=null;clearJumps();state.flashOnly=false;state.originals.clear();state.menu=null;revealAncestors(id);render();scrollToDiscussionPost(id)}
+function closeDiscussion(){state.modal=false;state.page=false;state.segments=[];if(state.preview?.where==='discussion')state.preview=null;clearJumps();state.flashOnly=false;render();window.scrollTo(0,state.forumY)}
 function openComposer(place,parentId=null,editId=null){state.composer={place,parentId,editId,draft:editId?get(editId).body:''};render();focusEditor()}
-function publish(){const raw=document.querySelector('.editor')?.innerText?.trim()||state.composer?.draft?.trim();if(!raw){notify('Escreva um comentário antes de publicar.');focusEditor();return}const c=state.composer;if(c.editId){get(c.editId).body=raw;state.composer=null;notify('Comentário atualizado.');return}const p={id:'p'+(Date.now()),parent:c.parentId||null,author:'Você',points:0,votes:0,pins:0,date:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),body:raw,mine:true,order:Math.max(...posts.map(p=>p.order))+1};posts.push(p);state.preview={id:p.id,parentId:p.parent,visible:true};state.composer=null;render();requestAnimationFrame(()=>document.querySelector('.inline-preview')?.scrollIntoView({block:'center',behavior:'smooth'}))}
+function publish(){
+  const raw=document.querySelector('.editor')?.innerText?.trim()||state.composer?.draft?.trim();
+  if(!raw){notify('Escreva um comentário antes de publicar.');focusEditor();return}
+  const c=state.composer;
+  if(c.editId){get(c.editId).body=raw;state.composer=null;notify('Comentário atualizado.');return}
+  const p={id:'p'+nextPostId++,parent:c.parentId||null,author:'TecConcursos (Você)',points:49449,votes:0,pins:0,date:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),body:raw,mine:true,order:Math.max(...posts.map(p=>p.order))+1};
+  posts.push(p);state.votes[p.id]=1;
+  state.preview={id:p.id,parentId:p.parent,where:c.place.startsWith('discussion')?'discussion':'forum',place:c.place,visible:true};
+  state.composer=null;render();
+  const scope=state.modal?'.discussion-modal':state.page?'.discussion-page':'.forum';
+  requestAnimationFrame(()=>document.querySelector(`${scope} .inline-preview`)?.scrollIntoView({block:'center',behavior:'smooth'}));
+}
 app.addEventListener('input',e=>{if(e.target.classList.contains('editor')){if(state.composer)state.composer.draft=e.target.innerText;const s=e.target.innerText||'';e.target.parentElement.querySelector('.editor-foot').textContent=`Palavras: ${s.trim()?s.trim().split(/\s+/).length:0}   Caracteres: ${s.length}`}});
 app.addEventListener('change',e=>{if(e.target.id==='mode'){state.mode=e.target.value;state.segments=[];clearJumps();try{localStorage.setItem('tec-forum-mode',state.mode)}catch{}render()}if(e.target.name==='reason')state.report.reason=e.target.value});
 app.addEventListener('mousedown',e=>{if(e.target.closest('[data-action="format"]'))e.preventDefault()});
@@ -160,6 +175,7 @@ app.addEventListener('click',e=>{
   if(action.startsWith('set-')){state[action.slice(4)]=el.dataset.value;state.menu=null;clearJumps();render();return}
   if(action==='add-top'){state.modal=false;state.page=false;clearJumps();openComposer('top');return}
   if(action==='add-bottom'){openComposer('bottom');return}
+  if(action==='add-discussion'){openComposer('discussion-post');return}
   if(action==='reply'){openComposer(state.modal||state.page?'discussion':'reply',id);return}
   if(action==='cancel-composer'){state.composer=null;render();return}
   if(action==='publish'){publish();return}
@@ -187,7 +203,7 @@ app.addEventListener('click',e=>{
   if(action==='hide-preview'){state.preview=null;clearJumps();render();return}
   if(action==='go-forum'){state.preview=null;state.modal=false;state.page=false;state.filter='Todos os posts';clearJumps();render();requestAnimationFrame(()=>document.getElementById('forum-'+id)?.scrollIntoView({block:'center',behavior:'smooth'}));return}
   if(action==='edit'){openComposer(state.modal||state.page?'discussion':'reply',get(id).parent,id);return}
-  if(action==='delete'){if(confirm('Apagar este post do protótipo?')){const children=descendants(id).filter(p=>p.id!==id);if(children.length){notify('Este post tem respostas e não pode ser apagado.');return}clearJumps();posts.splice(posts.findIndex(p=>p.id===id),1);render()}return}
+  if(action==='delete'){if(confirm('Apagar este post do protótipo?')){const children=descendants(id).filter(p=>p.id!==id);if(children.length){notify('Este post tem respostas e não pode ser apagado.');return}clearJumps();if(state.preview?.id===id)state.preview=null;if(state.composer?.editId===id)state.composer=null;posts.splice(posts.findIndex(p=>p.id===id),1);render()}return}
   if(action==='format'){const editor=document.querySelector('.editor');editor?.focus();const type=el.dataset.format;if(type==='createLink'){const url=prompt('URL do link');if(url)document.execCommand(type,false,url)}else document.execCommand(type,false,type==='formatBlock'?'blockquote':null);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(state.report){state.report=null;render()}else if(state.modal)closeDiscussion();else if(state.menu){state.menu=null;render()}}});

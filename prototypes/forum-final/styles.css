@@ -5,6 +5,13 @@
 .chevron{display:inline-block;margin-left:5px;transform-origin:center;transition:transform .15s}
 .chevron.expanded{transform:rotate(180deg)}
 .original{margin:8px 0 0}.original-head{align-items:center}.original-head .link{font-size:13px}
+.composer.reply-composer{margin:16px 0 0;width:100%}
+.inline-preview{margin:14px 0 0;border-color:#67adf0;background:#fff}
+.preview-banner{background:#dff3e2;border-bottom:1px solid #67adf0;color:#58656b}
+.success-check{color:#19ac55;font-size:17px;font-weight:700}
+.own-check{font-size:13px}
+.inline-preview .post{border-bottom:0}
+.inline-preview .vote button.active{color:#19ac55}
 .tree-branch{border-left:0;background:#f9f9fa}
 .tree-branch>.post,.segment-list>.post{border-left:2px solid #3498db}
 .branch-control{padding:8px 12px;background:#f9f9fa}
