@@ -1,0 +1,159 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tec • Seleção de cadernos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#47525b;background:#edeeef;font:14px 'Segoe UI',Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}button,select{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:7px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #eb9d28;outline-offset:2px}button:disabled{opacity:.52;cursor:default}button:hover:enabled{background:#e3f2fe}nav,.line,.bar,footer,.row,.step,.step span,.tools{display:flex;align-items:center;gap:12px}nav{background:#152332;color:white;padding:10px 2%;font-size:13px;flex-wrap:wrap}nav strong{letter-spacing:1.6px;font-size:11px;color:#aabfd2}nav button,select{border-radius:4px;background:#283c50}nav button:hover:enabled,nav button.on,nav select{background:white;color:#152332}nav select{font-weight:600;min-width:215px}.right{margin-left:auto}header{background:#384148;color:#d3d9dc;padding:5px 16px 0;line-height:22px}header div+div{word-spacing:22px;border-top:1px solid #48525a;padding:9px 0 13px}header b{border-bottom:4px solid #40a7df;color:white;padding-bottom:9px}main{position:relative;margin:0 3.2% 0 9.3%;display:flex;flex-direction:column;min-height:0;flex:1}aside{position:absolute;right:103%;top:16px;background:white;width:6%;text-align:center;color:#9da4a8;font-size:21px;line-height:45px}aside div{border-left:5px solid #3498db;color:#35424b}.line{padding:15px 5px;font-size:16px}.title{background:white;padding:20px;font-size:14px}.title strong{font-size:17px;color:#207fb7}.primary{background:#248ac4;color:white;padding:12px 16px;border-radius:2px;font-size:13px;text-transform:uppercase}.primary:hover:enabled{background:#146d9e}.link,.action{color:#126fa4;text-decoration:underline;text-underline-offset:2px}.step{gap:0;background:#dfecf8}.step span{width:50%;padding:13px;color:#6c8193}.step .active{background:#cbe7fd;color:#263b49}i{font-style:normal;background:#91bed9;border-radius:50%;color:white;font-weight:bold;width:25px;line-height:25px;text-align:center;flex:none}.active i{background:#248ac4}.bar{background:#f6f7f9;padding:8px 18px;min-height:49px;flex-wrap:wrap;gap:5px 12px;border-bottom:1px solid #e4e9ec}.action{font-weight:600}.bar button{padding:5px 3px}#list{flex:1;overflow:auto;background:white;min-height:0}.row{padding:0 20px;min-height:56px;cursor:pointer;border-bottom:1px solid #f1f3f4}.row:hover{background:#f3faff}.row.selected{background:#eaf6ff}input{width:16px;height:16px;accent-color:#2186c3;cursor:pointer;flex:none;margin:0}.row svg{width:15px;flex:none}.row small{font-size:13px;color:#62717b}.more{color:#aab5bb;font-weight:bold;margin-left:20px}footer{background:#cbe7fd;padding:14px 16px}.notice{background:#fff3d8;color:#734700;padding:10px 18px;font-weight:600}.notice:empty{display:none}progress{width:120px;accent-color:#208ac8}dialog{border:none;border-radius:6px;padding:24px;width:min(440px,94vw);color:#334454;box-shadow:0 20px 70px #10283a38}dialog::backdrop{background:#1b324685}h2{font-size:20px;margin:0 0 12px}p{line-height:1.55}.tools{justify-content:flex-end;margin-top:18px}.choices{overflow:auto;max-height:42vh}.choices button{display:block;text-align:left;width:100%;border-bottom:1px solid #ddd;padding:12px}.choices button:hover{color:#0073b0}.full{color:#805200}#review{display:none}#review.visible{display:block}#review.on{background:#fff}.count{font-weight:600}#end{font-size:15px}
+@media(max-width:850px){aside,.extra,.more,.row svg,header div:first-child{display:none}main{margin:0 2%}.line,.title{padding:10px;font-size:13px}.row{padding:8px 12px;gap:8px;font-size:13px}.row small{white-space:nowrap}.bar,footer{padding:8px 10px;font-size:13px;gap:6px;flex-wrap:wrap}nav{gap:6px}nav .right{margin-left:0}nav strong{display:none}header{font-size:12px}header div+div{word-spacing:8px}.step span{font-size:12px;gap:5px;padding:8px}.primary{font-size:11px;padding:10px}.title strong{font-size:14px}progress{width:65px}}@media(max-width:550px){nav select{width:100%}header,.line{display:none}.title{padding:9px}.row small{font-size:11px}footer .right{margin-left:0}#end{font-size:13px}.row{min-height:53px}nav{justify-content:center}.bar .right{margin-left:0}}
+
+.bar{padding:10px 20px;gap:8px 16px;min-height:54px}
+.bar strong{color:#303e48;font-size:15px}
+.bar .action{font-weight:400;padding:6px 0}
+.meter{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:13px}
+.meter progress{appearance:none;background:#dbe3ea;border:0;border-radius:8px;height:8px;overflow:hidden;width:138px}
+progress::-webkit-progress-bar{background:#dbe3ea}
+progress::-webkit-progress-value{background:#298bc7;border-radius:8px}
+progress::-moz-progress-bar{background:#298bc7}
+.row.locked,.locked input{cursor:not-allowed}
+.row.locked{color:#78828b;background:#fafbfc}
+.locked input{opacity:.55}
+[hidden]{display:none!important}
+.row:focus-within{outline:2px solid #2889bb;outline-offset:-2px}
+@media(max-width:760px){.bar{padding:10px 12px;gap:4px 14px}.meter{width:100%;margin:4px 0}.meter progress{flex:1}.bar strong{width:100%}nav strong{display:block}nav .right{margin-left:auto}}
+#filterFields{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.15fr;gap:12px;background:white;padding:13px 20px 5px}
+#filters label{min-width:0;color:#505f6b;font-size:12px;font-weight:600}
+#filters input,#filters select{display:block;width:100%;margin:4px 0 0;background:white;color:#374959;font:14px 'Segoe UI',sans-serif;height:36px;border:1px solid #b9c6ce;border-radius:3px;padding:6px 9px}
+#filters input{cursor:text;padding-left:32px}
+#filters .search{position:relative}.search svg{position:absolute;left:10px;bottom:9px}
+#results{display:flex;align-items:center;gap:6px 14px;padding:8px 20px 12px;background:white;flex-wrap:wrap;border-bottom:1px solid #dce4ea;font-size:13px}
+#batch{border:1px solid #2285be;color:#116ea4;border-radius:3px;font-weight:600;padding:7px 12px;background:#f6fbff}
+#batch:hover{background:#e2f3ff}
+#results .action{padding:4px 0;font-weight:400}
+#stats{color:#50616f}
+#empty{text-align:center;padding:30px 12px;background:white;flex:1}
+#list{scrollbar-gutter:stable;overflow-anchor:none}
+.row time{font-size:13px;color:#586d7d;white-space:nowrap}
+.row .name{font-weight:500}
+.row small{white-space:nowrap}
+@media(max-width:920px){#filterFields{grid-template-columns:1fr 1fr;gap:7px;padding:9px 12px}#results{padding:4px 12px 8px}.row time{display:none}}
+@media(max-width:600px){#filters input,#filters select{font-size:13px;padding:4px;height:33px}#filterFields{gap:5px 9px}#results{gap:5px 10px}#batch{padding:6px 8px}.step span{padding:5px}.bar{padding:7px 12px}.row{font-size:13px}#msg{padding:6px 12px;font-size:12px}nav{padding:4px 8px}#stats{font-size:12px}.title{display:none}}
+@media(max-height:650px){header,.line,aside{display:none}main{margin:0 2%;min-height:510px}body{overflow:auto}}
+.errors{display:none}.byErrors .errors{display:inline;font-weight:600;color:#934621}
+@media(max-width:600px){.byErrors .errors{display:block;text-align:right}}
+.bar .action{white-space:nowrap;width:max-content;flex:none}
+#results{padding-top:11px}
+@media(max-width:760px){.bar strong{width:auto}.bar{column-gap:12px}}
+@media(min-width:1172px){
+  nav,header{padding-inline:calc((100% - 1140px)/2)}
+  main{width:1140px;margin-inline:auto;padding-left:97px}
+  aside{left:0;right:auto;width:69px}
+}
+@media(min-width:1172px) and (max-height:650px){
+  main{padding-left:0}
+}
+</style>
+<nav><strong>PROTÓTIPO</strong><span class="right">Simular seleção</span><button onclick="preset(0)">0</button><button onclick="preset(29)">29</button><button onclick="preset(30)">30</button></nav>
+<header><div>Seja bem-vindo,　 Aluno ⌄ <span style="float:right">ⓘ　 ❔　 JAVA　 PLANO AVANÇADO　 Sair</span></div><div>INÍCIO GUIAS <b>ESTUDO</b> ESTATÍSTICAS CONCURSOS MAIS⌄</div></header>
+<main><aside><div>📂︎</div>▼<br>⚲<br>★<br>☏</aside><div class="line">Estudo　›　<span style="color:#187db6">Minhas pastas</span> › Sem classificação<span class="primary right">Novo caderno</span></div>
+<div class="line title"><strong>📂 Sem classificação</strong><span class="right">216 cadernos</span><span class="link extra">Carregar desempenho</span><span class="more">•••</span></div>
+<div class="step"><span class="active" id="one"><i>1</i>Questões que deseja incluir</span><span id="two"><i>2</i>Questões que deseja remover</span></div>
+<div class="bar" id="bar"><strong>Selecione até 30 cadernos</strong>
+<button type="button" class="action" id="toggleFilters" aria-controls="filters" aria-expanded="false" onclick="toggleFilters()">Ver filtros</button>
+<button class="action" id="clear" hidden onclick="presetHere()">Limpar seleção</button>
+<button class="action" id="see" hidden onclick="filterSelected()" aria-controls="list">Revisar seleção</button>
+<span class="meter"><progress id="progress" aria-label="Cadernos selecionados" max="30" value="0"></progress><span class="count" id="counter" aria-live="polite"></span></span></div><div id="filters" hidden><div id="filterFields">
+<label class="search">Buscar caderno<svg width="17" height="17" fill="none" stroke="#657b8a" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M11 11l5 5"/></svg><input type="search" id="query" placeholder="Nome ou data" autocomplete="off"></label>
+<label>Matéria<select id="subject"><option value="">Todas as matérias</option></select></label>
+<label>Questões<select id="range"><option value="">Qualquer quantidade</option><option value="1">Até 10</option><option value="2">11 a 50</option><option value="3">51 a 100</option><option value="4">Mais de 100</option></select></label>
+<label>Ordenar por<select id="order"><option value="new">Mais recentes</option><option value="old">Mais antigos</option><option value="max">Mais questões</option><option value="min">Menos questões</option><option value="errors">Maior número de erros</option><option value="az">Nome (A a Z)</option><option value="za">Nome (Z a A)</option></select></label></div>
+<div id="results"><button id="batch" onclick="batch()"></button><span id="stats" role="status"></span><button class="action" id="reset" onclick="clearFilters()" hidden>Limpar filtros</button></div></div>
+<div class="notice" id="msg" role="status"></div><div id="empty" hidden><b>Nenhum caderno encontrado</b><p>Tente outro nome ou ajuste os filtros.</p><button class="action" onclick="clearFilters()">Limpar filtros</button></div><div id="list"></div>
+<footer><button class="primary" id="ok" onclick="confirmStep()">Confirmar seleção</button><button id="back" onclick="goBack()">Cancelar</button></footer></main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<script>
+const $=id=>document.getElementById(id),list=$('list'),modal=$('modal'),all=Array.from({length:216},(_,i)=>i),dates=['17/12','26/11','04/11','26/10','13/10','08/10','06/10','06/10'],qty=[2,1344,1,1,1,190,4,9];
+let sel=new Set(),review=false,stage=1,first=[],scrollBefore=0;
+const subjects=['Direito Administrativo','Português','Direito Constitucional','Raciocínio Lógico','Informática','Contabilidade'];
+const topics=[['Atos administrativos','Licitações','Poderes administrativos','Agentes públicos'],['Concordância','Crase','Interpretação de textos','Pontuação'],['Direitos fundamentais','Organização do Estado','Poder Legislativo','Controle de constitucionalidade'],['Proposições','Probabilidade','Sequências','Análise combinatória'],['Redes','Segurança da informação','Planilhas','Sistemas operacionais'],['Balanço patrimonial','Estoques','Demonstrações financeiras','Depreciação']];
+subjects.forEach(s=>$('subject').add(new Option(s,s)));
+const date=i=>i<8?dates[i]+'/2026':new Date(Date.UTC(2026,9,6-(i-7)*2)).toLocaleDateString('pt-BR',{timeZone:'UTC'});
+const title=i=>subjects[i%6]+' · '+topics[i%6][Math.floor(i/6)%4]+' — '+(Math.floor(i/24)+1);
+const size=i=>qty[i]||i*17%235+1;
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const names=all.map(i=>clean(title(i)+' '+date(i)));
+const collator=new Intl.Collator('pt-BR',{numeric:true});
+const errors=i=>Math.floor(size(i)*(5+(i*37)%62)/100);
+const orders={errors:(a,b)=>errors(b)-errors(a)||a-b,new:(a,b)=>a-b,old:(a,b)=>b-a,max:(a,b)=>size(b)-size(a),min:(a,b)=>size(a)-size(b),az:(a,b)=>collator.compare(title(a),title(b)),za:(a,b)=>collator.compare(title(b),title(a))};
+let visible=[],pending=[],previous=null;
+function results(){
+const terms=clean($('query').value).split(/\s+/),subject=$('subject').value,range=Number($('range').value);
+return all.filter(i=>{
+if(review)return sel.has(i);
+let q=size(i);
+return (!subject||subjects[i%6]===subject)&&(!range||range===(q<=10?1:q<=50?2:q<=100?3:4))&&terms.every(t=>names[i].includes(t))
+}).sort(orders[$('order').value])
+}
+let filtersOpen=false;
+function toggleFilters(){
+filtersOpen=!filtersOpen;
+syncFilters()
+}
+function activeFilters(){return ['query','subject','range'].filter(id=>$(id).value.trim()).length}
+function syncFilters(){
+const count=activeFilters();
+$('filters').hidden=review||!filtersOpen;
+$('toggleFilters').hidden=review;
+$('toggleFilters').textContent=filtersOpen?'Ocultar filtros':'Ver filtros'+(count?' ('+count+')':'');
+$('toggleFilters').setAttribute('aria-expanded',String(!review&&filtersOpen));
+}
+function clearFilters(){for(let k of ['query','subject','range'])$(k).value='';render(true)}
+function batch(){if(previous&&!pending.length)return undoBatch();if(!pending.length)return;previous=[...sel];pending.forEach(i=>sel.add(i));render(true)}
+function undoBatch(){if(previous){sel=new Set(previous);previous=null;render(true)}}
+for(let k of ['query','subject','range','order'])$(k).addEventListener(k==='query'?'input':'change',()=>render(true));
+const btn=(label,fn,disabled=false)=>'<button class="action" onclick="'+fn+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+
+list.innerHTML=all.map(i=>{let checked=sel.has(i),q=qty[i]||i*17%235+1;return '<label class="row '+(checked?'selected':'')+'"><input type="checkbox" id="c'+i+'" '+(checked?'checked':'')+' onchange="toggleItem('+i+')"><svg viewBox="0 0 16 18" fill="none" stroke="currentColor"><path d="M14 1H4Q2 1 2 3V15Q2 17 4 17H14M14 1V14H4L2 15M6 1V14M13 14V17"/></svg><time>'+date(i)+'</time><span class="name">'+title(i)+'</span><small class="right">'+q+(q===1?' questão':' questões')+'<span class="errors"> · '+errors(i)+(errors(i)===1?' erro':' erros')+'</span></small><span class="link extra">Carregar desempenho</span><span class="more">•••</span></label>'}).join('');
+function preset(n){previous=null;sel=new Set(all.slice(0,n));review=false;render(true)}
+function render(reset=false){
+const n=sel.size,full=n===30;
+if(!n)review=false;
+$('one').className=stage===1?'active':'';
+$('two').className=stage===2?'active':'';
+$('progress').value=n;
+$('counter').textContent=n+' de 30 selecionados';
+$('see').hidden=$('clear').hidden=!n;
+$('see').textContent=review?'Voltar aos resultados':'Revisar seleção';
+$('see').setAttribute('aria-pressed',String(review));
+$('msg').textContent=full?'Limite de 30 atingido. Desmarque um caderno se quiser selecionar outro.':'';
+$('ok').disabled=!n&&stage===1;
+$('ok').textContent=stage===2&&!n?'Concluir sem remover':'Confirmar seleção';
+$('back').textContent=stage===1?'Cancelar':'Voltar';
+list.className=$('order').value==='errors'?'byErrors':'';
+visible=results();
+let shown=new Set(visible),hiddenCount=[...sel].filter(i=>!shown.has(i)).length;
+pending=visible.filter(i=>!sel.has(i)).slice(0,30-n);
+syncFilters();
+$('reset').hidden=review||!activeFilters();
+$('empty').hidden=!!visible.length;list.hidden=!visible.length;
+$('batch').hidden=review||(!pending.length&&!previous);
+let k=pending.length;
+$('batch').textContent=previous&&!k?'Desfazer seleção em lote':n?'Selecionar mais '+k:k===1?'Selecionar 1 caderno':k===visible.length&&k<30?'Selecionar todos os '+k:'Selecionar os '+k+' primeiros';
+$('stats').textContent=review?'Revisando '+n+(n===1?' caderno':' cadernos'):visible.length+(visible.length===1?' caderno':' cadernos')+(hiddenCount?' · '+hiddenCount+(hiddenCount===1?' selecionado fora dos filtros':' selecionados fora dos filtros'):'');
+if(reset){const frag=document.createDocumentFragment();for(const i of visible)frag.appendChild($('c'+i).parentElement);list.prepend(frag)}
+for(const i of all){
+const box=$('c'+i),row=box.parentElement,marked=sel.has(i);
+box.checked=marked;box.disabled=full&&!marked;
+row.hidden=!shown.has(i);
+row.classList.toggle('selected',marked);row.classList.toggle('locked',box.disabled)
+}
+if(reset)list.scrollTop=0
+}
+function presetHere(){preset(0)}
+function filterSelected(){if(!review)scrollBefore=list.scrollTop;review=!review;render(true);if(!review)list.scrollTop=scrollBefore}
+function toggleItem(i){
+previous=null;let wasReview=review,idx=visible.indexOf(i);
+if(sel.has(i))sel.delete(i);else if(sel.size<30)sel.add(i);
+render(!sel.size&&wasReview);
+if(wasReview){let next=visible[Math.min(idx,visible.length-1)];if(next!==undefined)$('c'+next).focus();else $('query').focus()}
+}
+function show(h,t,actions=''){modal.innerHTML='<h2 id="heading">'+h+'</h2><p>'+t+'</p>'+actions+'<div class="tools"><button onclick="modal.close()">'+(actions?'Cancelar':'Fechar')+'</button></div>';modal.showModal()}
+function goBack(){if(stage===2){stage=1;previous=null;sel=new Set(first);review=false;render(true)}else preset(0)}
+function confirmStep(){if(stage===1){first=[...sel];stage=2;presetHere();clearFilters()}else show('Seleção confirmada','Cadernos para incluir questões: '+first.length+'. Cadernos para remover questões: '+sel.size+'. Esta simulação não altera sua conta.',btn('Recomeçar','modal.close();stage=1;first=[];preset(0)'))}
+render();</script></html>
