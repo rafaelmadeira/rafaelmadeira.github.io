@@ -1,0 +1,348 @@
+
+no about, botar no meu processo: 
+  - lead with language, because language shapes thought. for example, icons with labels.
+  - intense empathy work to get the user's mental model of the task at hand at any point and so figure out what language he is primed to respond to. we can direct the mental model with language. with the features we build and the features we leave out.
+  - eliminating ambiguity is paramount - experience with teaching adults
+  - along with my formal studies into design, ux/ui, psychology, marketing, my decades of experience have taught me that (the above)
+  - talvez encaixar o tempero secreto
+
+---
+
+the problem
+
+    In 2019, Tec Concursos was an EdTech startup with a good reputation and a bad image.
+
+    They'd developed an exclusive data-based methodology that helped students prepare for civil service entrance examinations and built an innovative product to bring it to thousands of users online.
+
+    As more and more users got admitted into their dream civil service positions, Tec became highly regarded for its consistently impressive results. It also became widely regarded as confusing and difficult to use. It was a powerful tool that could change your life -- if only you could figure out how to use it.
+
+    As a result, userbase growth began to suffer. 
+
+    I was brought in to help turn that perception around and pave the way for a new direction.
+
+
+Constraints
+
+    It was clear that there was a dire need for simplicity, but it couldn’t come from doing less, quite the opposite — management had several more features planned, and wanted a clean slate on which to build them.
+
+    Furthermore, students need all the brainpower they can get, so usability friction had to be reduced at every turn, so as to lessen the cognitive load associated with frequent usage and navigation of the platform.
+
+Scope
+
+    The redesign involved all areas of the platform, including, but not limited to:
+
+    - Searching;
+    - Listings for pages with detailed information about all active civil service exams and positions;
+    - Administrative screens;
+    - The company weblog;
+    - Several hotsites for marketing campaigns and additional products, such as an ebook of study techniques, whose cover and content layout was also designed by me;
+    - Any supporting graphics, such as icons, illustrations, animated gifs and videos.
+    - How every screen and feature would look and work on mobile.
+
+    The redesign also involved rethinking the company’s identity, which included, for instance:
+
+    - A new logo, still in use, designed to make the company seem more approachable, since by then the site already had a reputation for being hard to use;
+    - Branded templates for emails, Youtube thumbnails and social media posts;
+    - Marketing materials such as ad banners and video ads.
+
+Process
+
+    From the start, management made it clear that they wanted to completely revamp the platform, both in appearance and functionality. But we knew we had a long road ahead of us.
+
+    So, before we actually changed anything, we took a couple of months to lay out a clear vision of where we wanted to go, the ideal end state, and I designed what that would look like.
+
+    Then, it was a matter of building each discrete improvement in conformity to the vision, while also adjusting the vision when reality showed it was flawed.
+
+
+Results
+
+    Redesigns are notoriously divisive, but this one was overwhelmingly well-received by users. I attribute this to 4 factors:
+
+    1. We started out by **addressing common complaints and fixing known bugs**, so our interventions provided objective value and were thus welcomed;
+    2. **The incremental nature with which it was carried out**. Users did not just wake up one day to find everything different. Rather, they saw small improvements stacking up over time.
+    3. The **vision laid out at the start of the project** allowed us to transition the site’s appearance one intervention at a time. Fixes and new features introduced components and styles that were already aligned with the ideal end state, giving users time to get used to them.
+    4. We had a **pool of real users that served as beta testers**. They were selected because they had pointed out issues thoughtfully and offered good ideas for improvements. Their feedback was invaluable.
+
+    This is how some metrics changed during and following the redesign:
+
+    - User activity increased;
+    - Users were adopting more features into their routine usage;
+    - Brand evangelism increased;
+    - Userbase growth increased.
+
+    And, ultimately, we were able to undo the impression that the platform was hard to use even as it became objectively more complex.
+
+Selected Screens
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+LATER
+    
+
+    We identified our real end goal was to increase the userbase, so we mapped out the factors that could contribute to it. For that, I used a framework I call Feature to Revenue Pipeline, or FRP.
+
+    The name is tongue-in-cheek, but FRP was designed to solve a serious problem: How can we be confident that what we are building will actually bring about the results we want?
+
+    Working backwards from the goal is a good place to start, but there's nothing inherent to the process that ensures you are making good connections.
+
+    FRP superimposes a logical structure that forces you to validate your assumptions. It does this by challenging you to answer a more fundamental question: How exactly will this feature bring in value to the business?
+
+    We have a tendency to assume that if a feature brings value to users, it automatically brings value to the business. In real life, it doesn't work quite like that -- useful and beloved features fizzle out, no longer justifying the investment required to maintain them. It would be good if we could spot these sooner rather than later, specially since their removal is prone to provoke user backlash.
+
+    FRP helps with that. It was born from the observation, throughout my career, that succesfull features deliver value that compounds. You can see its effects rippling all the way to financial returns, for both business and users. Unsuccessful features, on the other hand, tend to have a much smaller impact radius. (Not that it's always bad for a feature not to have financial impact, but that it is bad to mistakingly expect that it will.)
+
+    It is commonly thought that a feature is successful if it accomplishes what it was intended for. 
+
+
+
+
+
+
+
+
+
+the idea is: we map out the dynamics and then see if they are present in the 4 layers
+but first i have to justify the layers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Here's how a successful feature delivers compounding value.
+
+    First, it delivers immediate value to users. We can say: this feature does what it's intended to. For example, regarding a feature where users can export a report as CSV, we can say "Because of this feature, users can export a report as CSV."
+
+    Then, we are able to observe that the ongoin usage of the feature provides lasting real-life benefits to the users. "Because of this feature (export report to CSV), users are better able to stay on top of their business by using the data in other apps that provide additional insight."
+
+    Then, we start noticing positive effects product-wise.  
+
+
+
+
+
+
+
+
+
+
+    The full picture is certainly much more complex than that, but this model has served me well over the years.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    So how do you decide on which product investments to make? 
+
+    There are quantitative ways to look into the issue, and these are useful. But at this initial stage
+
+
+
+
+
+    There are , and these are useful. But at this stage I want to know 
+
+    In my experience, to generate revenue, a feature has to check 3 boxes. It must:
+
+    - Provide direct value to the user
+    - this value compounds with the value provided by other features across a large enough sample of users. at this stage you don't talk about the feature anymore, but about the product. It goes from 'the dashboard allows the users to have a good understanding of the product' to (and because of that) 'less people abandon the product'. i call this shift systemic effects.
+    - these systemic effects are in themselves valuable to the business. 
+
+
+
+
+
+
+
+
+
+    Revenue seems to be directly tied to customer success. Users might love a feature, but if it can't be said to directly contribute to making them more money, it doesn't make the company more money either.
+
+
+
+
+
+    Working backwards from the goal is a good place to start, but there's nothing inherent to the process that ensures you are making good connections.
+
+    FRP superimposes a logical structure that forces you to validate your assumptions. It does so by confronting you with a more fundamental question: How exactly does a feature bring value to the business?
+
+    First, the feature delivers actual, real-world value to a user. Then, when many users derive value from the feature, this creates a systemic effect, which is what's valuable to business.
+
+
+
+
+    This structure is extracted from the process of how product brings value to the company.
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    FRP borrows from Systems Thinking granular causal analysis
+
+
+
+
+
+
+    it grew from the naive approach of 'working backwards from the goal' 
+    validate our assumptions. 
+    for example, how exactly does 'make product easy to use' bring out more users? 
+    everything we do must bring value to a individual users. what are the systemic effects of this value? in other words what effects can be expected of our userbase adopting these behaviors, or deriving this value? for example, how do you grow a userbase? for the userbase to grow, all that is needed is that the number of users who use the product surpasses the number of users who abandon it. so if you want to grow userbase, you know you will have to adopt measures that make the number of users increase along with measures that make the number of users who abandon the product decrease. 
+
+    why the stages
+    - if you see you are skipping a stage, you know you're operating under faulty reasoning. if there's no clear value to users, there's not gonna be systemic effects. if you can't put the value into words, it's not clear, and you don't understand the domain and/or the problem well enough yet.
+    - if there's no systemic effects, then the changes are not gonna be enough to make a difference to the business, because value to business only happens at scale.
+
+     theme (optional)
+    - pra make sure que vc tá trabalhando no domain certo
+
+
+
+
+
+business goals
+
+  First, we defined what success would look like.
+
+  - increase market share
+  - increase product adoption
+  - increase rate of admissions
+
+
+product goals
+
+  we defined product goals to bring about the business goals
+
+  - community-oriented
+  - make sure the development of new features and products remained user-centered
+  - visual language that could serve as the basis for future developments
+    - reduce cognitive load so the users have more brainpower for study
+
+process
+
+  - usability audit
+    - reduce cognitive load so the users have more bandwidth for learning
+
+  - interview users
+
+  - incremental improvements - don't alienate current users
+    No one likes a redesign. 
+    we couldn't alienate our user-base, they were the ones who stuck to us past the discomfort of a wonky interface, and they evangelized even against their own interest (more qualified competitors)
+
+
+strategy
+
+  - make the system easy to grasp and easier to use instead of intimidating
+  - friendlier and more welcoming identity
+
+results
+
+  - success!!
+
+selected screens
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Besides making the software easier to use, the company also wanted to become more community-oriented, along with introducing features and products such as a distraction-free study environment, notebooks, study guides, online classes and courses.
+
+More than that, they wanted a visual language that would  for years to come.
+

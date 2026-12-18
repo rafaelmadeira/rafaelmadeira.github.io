@@ -1,0 +1,249 @@
+
+--- V1 ---
+
+the problem
+
+    In 2019, Tec Concursos was an EdTech startup with a good reputation and a bad image.
+
+    They'd developed an exclusive data-based methodology that helped students prepare for civil service entrance examinations and built an innovative product to bring it to thousands of users online.
+
+    As more and more users got admitted into their dream civil service positions, Tec became highly regarded for its impressive results. It also became widely regarded as confusing and difficult to use. It was a powerful tool that could change your life -- if only you could figure out how to use it.
+
+    As a result, userbase growth began to suffer.
+
+    I was called in to help change that perception and turn that trend around.
+
+
+the process
+
+    We defined user base growth as our end goal. I ran a full usability audit and heard from users about their frustrations and desires. 
+
+    We knew we had to make everything easier and simpler, but how exactly would that translate into more signups?
+
+    This would only work if our interventions resulted in more people actually passing exams. 
+
+    In order to learn effectively, users need all the brainpower they can get, so reducing cognitive load throughout their experience was a primary concern. Whenever possible, I used as little UI chrome as I could get away with, and made flows for new features as short and easy to grasp as circumstances allowed.
+
+    [image]
+
+    As the name suggests, Tec was branding itself as a high-tech tool, which we learned was intimidating for a large share of the market. To counter that, we humanized the brand, going for a more vibrant color palette, adopting a lowercase, rounded wordmark, and using human elements as often as possible, such as photos of real teachers and users, illustrations and animations, among other initiatives.
+
+    [images]
+
+    For example, for the features page, I used testimonials from users who had already passed their exams thanks to Tec, to make it easier for prospective users to connect the features to the real-world value they deliver.
+
+    [image]
+
+    Our last major concern was that this was already a community of thousands, and no one wants a redesign. If we didn't conduct this carefully, we could have a very costly revolt on our hands. There were already other big players in that space, and switching costs were not high. One disappointing change and the shop across the street would start to look a lot more appealing.
+
+    We decided on 3 measures to increase our odds of success. 
+
+    1. Change was going to be incremental. The complete transformation, including not only the redesign but the planned new features, took place over about 2 years.
+    2. As often as possible, change would come in the form of, or accompanied by, fixing known bugs and addressing common complaints. This meant they would often be received with some level of built-in approval.
+    3. We kept the "old version" around for those who preferred it. We wanted users to want to make the switch instead of feeling like they had to.
+
+results
+
+    This is how key metrics changed during our collaboration:
+
+    - User activity increased;
+    - Users were adopting more features into their routine usage;
+    - More users passed their exams;
+    - Brand evangelism increased;
+    - User base increased, going into the tens of thousands.
+
+    And, ultimately, we were able to undo the general perception that the platform was difficult to use even as it became objectively more complex.
+
+
+selected screns
+
+
+
+--- V2 ---
+
+the problem
+
+    In 2019, Tec Concursos was an EdTech startup with a good reputation and a bad image.
+
+    They'd developed an exclusive data-based methodology that helped students prepare for civil service entrance examinations and built an innovative product to bring it to thousands of users online.
+
+    As more and more users got admitted into their dream civil service positions, Tec became highly regarded for its consistently impressive results. It also became widely regarded as confusing and difficult to use. It was a powerful tool that could change your life -- if only you could figure out how to use it.
+
+    As a result, userbase growth began to suffer.
+
+    I was called in to help change that perception and turn that trend around.
+
+
+the process
+
+    First, we identified that our end goal would be to grow the user base.
+
+    We knew we would have to work on making the platform easier to use, but how exactly would that lead to more users signing up?
+
+    To figure that out, I used a framework I call Feature to Revenue Pipeline, or FRP. This is the map it gave us:
+
+    [image]
+
+    Going through the process revealed two more business goals we should hit on our way to increasing the user base. Note how every node contributes to the end goal. No matter where you start, that's where you end up. That's how you know you're on really solid ground. If you're interested, you can read more about FRP and the logic behind it.
+
+    Now that we knew where to go, it was business as usual. I ran a full usability audit and we heard from users about their frustrations and desires. 
+
+    As the name suggests, Tec was branding itself as a high-tech tool, which we learned was intimidating for a big share of the market. To counter that, we humanized the branding, going for a more vibrant color palette, a lowercase, rounded wordmark, and using human elements as often as possible, among other initiatives.
+
+    For the features page, instead of technical or matter-of-fact descriptions, I used testimonials straight from other users who had already passed their exams thanks to Tec.
+
+    [image]
+
+    Since users need all the brainpower they can get in order to learn, reducing cognitive load throughout their experience was a constant concern. Whenever possible, I used as little UI chrome as I could get away with, and made flows as short and easy to grasp as circumstances allowed.
+
+    [image]
+
+    Our last major concern was that this was already a community of thousands, and no one likes a redesign. If we didn't conduct this carefully, we could have a very costly revolt on our hands. There were already other big players in that space, and switching costs were not high. One disappointing change and the shop across the street would start to look more appealing.
+
+    We decided on 3 measures to increase our odds of success. 
+
+    1. Change was going to be incremental. The complete transformation, including not only the redesign but the new features they wanted to implement, took place over 2 years.
+    2. As often as possible, change would come in the form of, or accompanied by, fixing known bugs and addressing common complaints. Creating and maintaining a design system was instrumental for this, as it ensured that each intervention would be aligned with our vision.
+    3. We kept the "old version" around for those who preferred it. We wanted users to want to make the switch instead of feeling like they had to.
+
+results
+
+    This is how some metrics changed during our collaboration:
+
+    - User activity increased;
+    - Users were adopting more features into their routine usage;
+    - More users passed their exams;
+    - Brand evangelism increased;
+    - User base increased, going into tens of thousands.
+
+    And, ultimately, we were able to undo the impression that the platform was hard to use even as it became objectively more complex.
+
+
+selected screns
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    The name is tongue-in-cheek, but FRP was designed to solve a serious problem: How can we be more confident that what we are doing will actually bring about the results we want?
+
+    Working backwards from the goal is a good place to start, but there's nothing inherent to the process that [ensures] you are identifying the right steps.
+
+    FRP superimposes a logical structure that forces you to validate your assumptions. It does this by challenging you to answer a more fundamental question: How will this feature deliver value to the business?
+
+    When you're required to get granular about the causal dynamics of your intervention, a clearer picture emerges.
+
+    In the case of Tec, where we needed to come up with a way to grow the user base, this is the full picture FRP gave us:
+
+    [image]
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Note how other business goals were found to be necessary to make our end goal happen. This was brought about by realizing that, for example, More people sign up doesn't necessarily follow from the product being Easy to use. Ensuring the product is easy to use is UX/UI 101, but turns out to be irrelevant as far as increasing the user base is concerned (and we're all probably familiar with products that confirm this). 
+
+    Note how you can't jump over a layer. If you do, spurious logic suddenly becomes obvious. For example, our gut tells us that Intuitive UX/UI makes More people sign up, but once we realize that we can't make that connection directly, we have to find a way to carry value from Feature to User to Product.
+
+    Lastly, note how every node contributes to Increase User base. No matter where you start, that's where you end up. That's how you know you're on really solid ground.
+
+    You can read more about FRP. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Let's take a brief detour to explore this question, which is of grave interest to anyone who works with digital products.
+
+    So, we tend to assume that if a feature delivers value to users, it automatically delivers value to the business. But it doesn't work quite like that -- in the real world, we see useful and beloved features fizzle out, no longer justifying the investment required to maintain them even if users find them invaluable. And that's when we're lucky enough to identify them as a problem. It's probably more common for sick features to drag the product down silently, leaving a bewildered team in its wake.
+
+    Why does that happen?
+
+    This value disconnect between business and users is caused by a failure to connect the dots from Feature all the way to Revenue; from initiative all the way to business goal.
+
+        Step 1: Allow users to export reports as CSV.
+        Step 2: ???
+        Step 3: Profit!
+
+    FRP helps with that. It's a systematic approach based on the fact that succesfull features and initiatives deliver value beyond just what they do. Value that compounds. You can see its effects ripple all the way to the real world, even to financial returns, for both business and users. 
+
+    How does that happen?
+
+    First, the feature must deliver value in itself. If you click the button to export report as CSV and nothing happens, it doesn't even do that. In other words, the feature must first achieve its Feature objectives.
+
+    Now, if the feature works, but your users have no need for it, it's just as useless. So we conclude that it must also deliver value to users.
+
+    As a Marketing Manager, Alex might need to export reports to identify the most effective marketing channels. As a Business Analyst, Jane might need to export reports to visualize trends and patterns. As VP of Operations, Mark might need to export reports to identify efficiency gaps in a specialized tool.
+
+    In other words, beyond delivering value by achieving Feature objectives, the feature must also deliver value by achieving User objectives.
+
+    However, your users are probably not paying for a feature, but for a product. So how does the feature deliver value to the product? By helping your product deliver the value it's intended to.
+
+    The ability to export reports compounds the value of products such as accounting apps, project management apps, fitness tracking apps. It doesn't do much for a weather app. It makes no sense for a photo editing app. For a mindfulness app, it might even be its undoing.
+
+    So we see that the feature must also deliver value by achieving Product objectives.
+
+    When the feature achieves objectives in all 3 layers, each building up on value from the previous, this equals value to the business. When the feature fails to contribute value to any layer, it fails to the deliver value to the business. 
+
+    Feature value becomes User value becomes Product value becomes Business value. The Feature to Revenue Pipeline.
+
+    Though this is not a groundbreaking discovery by any means, the value of the FRP framework lies in confronting you with this truth at every turn.
+
+    When you're forced to get granular about the causal dynamics of your intervention, a clear picture emerges.
+
+    In the case of Tec, where we needed to come up with a way to grow the user base, this is the full picture FRP gave us:
+
+    [image]
+
+    Note how other business goals were found to be necessary to make our end goal happen. This was brought about by realizing that, for example, More people sign up doesn't necessarily follow from the product being Easy to use, which is UX/UI 101 but turns out to be irrelevant as far as increasing the user base is concerned (and we're all probably familiar with products that confirm this). 
+
+    Note how you can't jump over a layer. If you do, spurious logic suddenly becomes obvious. For example, our gut tells us that Intuitive UX/UI makes More people sign up, but once we realize that we can't make that connection directly, we have to find a way to carry value from Feature to User to Product.
+
+    Lastly, note how every node contributes to Increase User base. No matter where you start, that's where you end up. That's how you know you're on really solid ground.
+
+    But this is not about getting everything right from the start, as nothing can guarantee that. The most important thing this document gave us was a way to know what to plan and what to look for at every step of the way. A true map what to figure out what to measure 
+
+
+
+    Before we move on, a couple notes on the FRP language:
+
+    A bidirectional connection represents a mutual value transfer. User feedback informs performance-enhancing features, and user feedback is itself a performance-enhancing feature.
+
+    A dashed connection means a conjunction. So this reads When Less people abandon the product AND More people sign up, User base increases.
+
+    It's not present on this particulat map, but a dotted connection , and a red connection denotes "decreases" or "blocks" instead of "increases" or ....
+
